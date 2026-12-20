@@ -1,0 +1,24 @@
+// RubyMine などの IDE から、開発用のコンテナ（app）の中の Ruby を直接使うための設定。
+// コンテナの中身は docker-compose.local.yml と Dockerfile.local で決める（ここには重ねて書かない）。
+{
+  "name": "micropost7-kairyo2",
+
+  // 開発用の構成を使う。本番用の docker-compose.yml は指定しない
+  "dockerComposeFile": "../docker-compose.local.yml",
+
+  // IDE がつなぐコンテナ。db は app の depends_on により一緒に起動する
+  "service": "app",
+
+  // docker-compose.local.yml がソースを読み込む場所（.:/app）に合わせる
+  "workspaceFolder": "/app",
+
+  // Dockerfile.local で作ったユーザー。root で動かすと、作ったファイルがホストで編集できなくなる
+  "remoteUser": "app",
+
+  // bin/dev を自動で起動せず、コンテナだけを待機させる。
+  // IDE から Rails をデバッグ起動するときに、ポート 3000 を取り合わないようにするため
+  "overrideCommand": true,
+
+  // 足りない gem があるときだけ入れる（コンテナを作ったときに1回だけ動く）
+  "postCreateCommand": "bundle check || bundle install"
+}
