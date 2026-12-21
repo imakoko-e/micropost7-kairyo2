@@ -1,0 +1,71 @@
+# GitHub に送る（push・プルリクエスト）たびに、テストとセキュリティの点検を自動で動かす。
+# 手元の Docker（Dockerfile.local）と同じく、Ruby は .ruby-version の版を使う。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 同じブランチで新しく送ったら、古い実行は止める（待ち時間と無駄を減らすため）
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# リポジトリの中身を読むだけにする（CI に書き込みの権限を与えない）
+permissions:
+  contents: read
+
+jobs:
+  # RSpec で全テストを動かす。テストの DB は SQLite なので、PostgreSQL は要らない
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RAILS_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+
+      # pg の gem のビルドに libpq-dev、画像の処理（mini_magick）に imagemagick が要る
+      - name: 必要なパッケージを入れる
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpq-dev imagemagick
+
+      # bundler-cache: true で bundle install を行い、gem を次回のためにキャッシュする
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      # tailwind.css は Git に入っていないので作る（無いと画面を描くテストが 500 で落ちる）
+      - name: CSS を作る
+        run: bin/rails tailwindcss:build
+
+      - name: テストを動かす
+        run: bundle exec rspec
+
+  # コードと gem の脆弱性を点検する。どちらの道具も Gemfile には入れず、ここで入れる
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Rails 7.2 と古い gem には、Rails 8 への移行で直す脆弱性が多く残っている。
+    # 移行が終わるまでは、結果を見るだけにして CI を失敗扱いにしない（移行後にこの行を消す）
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+
+      - name: 点検の道具を入れる
+        run: gem install --no-document brakeman bundler-audit
+
+      # 自分で書いたコードの点検（SQL インジェクション・XSS など）
+      - name: Brakeman
+        run: brakeman --no-pager
+
+      # Gemfile.lock の gem に、報告済みの脆弱性が無いかを点検する
+      - name: bundler-audit
+        run: bundle-audit check --update
