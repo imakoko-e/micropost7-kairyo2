@@ -20,7 +20,7 @@
 
 <%- if devise_mapping.omniauthable? %>
   <%- resource_class.omniauth_providers.each do |provider| %>
-    <%= link_to "Googleアカウントでログイン", omniauth_authorize_path(resource_name, provider) %>
-    <br />
+    <%# Google ログインは POST だけを受け付けるので、リンクの見た目のボタンにする %>
+    <%= button_to "Googleアカウントでログイン", omniauth_authorize_path(resource_name, provider), method: :post, data: { turbo: false }, class: "text-blue-600 hover:underline cursor-pointer" %>
   <% end %>
 <% end %>

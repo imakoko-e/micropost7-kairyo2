@@ -35,7 +35,8 @@
       <div class="google-login text-center">
         <p>またはGoogleアカウントでログイン 😊</p>
         <div class="mt-3 flex justify-center">
-          <%= link_to "Googleでログイン", user_google_oauth2_omniauth_authorize_path, class: "btn btn-outline-primary min-w-40 px-6 text-center" %>
+          <%# Google ログインは POST だけを受け付ける（リンクだと 404 になる）。別サイトへ移るので Turbo は使わない %>
+          <%= button_to "Googleでログイン", user_google_oauth2_omniauth_authorize_path, method: :post, data: { turbo: false }, class: "btn btn-outline-primary min-w-40 px-6 text-center" %>
         </div>
       </div>
       <hr class="my-4 border-gray-300">
