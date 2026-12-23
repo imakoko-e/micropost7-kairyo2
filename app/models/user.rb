@@ -66,16 +66,22 @@ class User < ApplicationRecord
 
     user = find_or_initialize_by(email: auth.info.email)
     user.email = auth.info.email
-    user.password = Devise.friendly_token[0,20]
+    # 新規と、メールの確認がまだのユーザーだけに行う。
+    # 確認済みのユーザーのパスワードは変えない（元のパスワードでログインできなくなるため）。
+    # 未確認のユーザーは、他人が先に登録したものかもしれないので、登録時のパスワードを使えなくする
+    unless user.confirmed?
+      user.password = Devise.friendly_token[0,20]
+      # Google で確認済みなので、Devise のメール確認を省く。
+      # 保存の前に呼ぶ（後だと、確認のメールが送られてしまう）
+      user.skip_confirmation!
+    end
     user.provider = auth.provider
     user.uid = auth.uid
     user.name = auth.info.name              # フルネーム
     user.first_name = auth.info.first_name  # 下の名前
     user.last_name = auth.info.last_name    # 苗字
     user.save!
-    # Google で確認済みなので、Devise のメール確認を省く
-    user.skip_confirmation! if user.respond_to?(:skip_confirmation!)
-    return user
+    user
   end
 
   private
