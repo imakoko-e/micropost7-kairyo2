@@ -453,7 +453,7 @@ DEPENDENCIES
   will_paginate (~> 4.0, >= 4.0.1)
 
 RUBY VERSION
-   ruby 3.3.7p123
+   ruby 3.3.14p208
 
 BUNDLED WITH
    2.5.5

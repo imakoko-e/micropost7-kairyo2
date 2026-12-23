@@ -19,7 +19,7 @@ Railsチュートリアルのサンプルアプリ（マイクロポスト）を
 
 ## 技術スタック
 
-Ruby 3.3.7 ／ Rails 7.2 ／ PostgreSQL 17（テストは SQLite3）／ Devise 4.9 ／ Hotwire（Turbo・Stimulus）／ Action Cable ／ Tailwind CSS ／ RSpec ／ Docker
+Ruby 3.3.14 ／ Rails 7.2 ／ PostgreSQL 17（テストは SQLite3）／ Devise 4.9 ／ Hotwire（Turbo・Stimulus）／ Action Cable ／ Tailwind CSS ／ RSpec ／ Docker
 
 ## 節目の表
 

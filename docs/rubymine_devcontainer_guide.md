@@ -26,7 +26,7 @@ WSL のフォルダを開いたウィンドウ（左上がリポジトリのフ�
 Gemfile を開いたときに「プロジェクトの Ruby インタープリターが構成されていません」と出るときも、この設定で直る。
 
 1. `Ctrl + Alt + S` で設定画面を開き、`言語 & フレームワーク` → `Ruby` を開く。
-2. 一覧から `/usr/local/bin/ruby`（3.3.7）を選び、`OK` を押す。一覧に無いときは、`+` から `/usr/local/bin/ruby` を追加する。
+2. 一覧から `/usr/local/bin/ruby`（3.3.14）を選び、`OK` を押す。一覧に無いときは、`+` から `/usr/local/bin/ruby` を追加する。
 3. gem の読み込みが終わるまで待つ。
 
 `rbenv: ...` や `Remote: ...` は WSL 側の Ruby なので選ばない。
@@ -44,7 +44,7 @@ WSL の画面は「コンテナーで開き直す」の入口としてだけ使�
 | IP アドレス | `0.0.0.0` | `127.0.0.1` だと、コンテナの外のブラウザから届かない |
 | ポート | `3000` | `docker-compose.local.yml` で公開しているポート |
 | 環境 | `development` | |
-| Ruby SDK | コンテナの Ruby 3.3.7 | WSL 側の Ruby（`rbenv: ...`）には gem が入っていない |
+| Ruby SDK | コンテナの Ruby 3.3.14 | WSL 側の Ruby（`rbenv: ...`）には gem が入っていない |
 
 ## 起動
 
@@ -135,6 +135,29 @@ Dev Container を使っている間は、`docker compose up -d` を実行しな�
 止めたコンテナをそのまま再開するときは、`docker compose start` を使う。
 Dev Container をやめて以前の方式に戻すときは、`docker compose up -d` を実行する。
 
+## Ruby の版を上げたとき
+
+`Dockerfile.local` の Ruby の版を変えたら、コンテナを作り直す。
+RubyMine は `docker compose build` のイメージとは別に、自分用のイメージ（名前が `jb-` で始まる）を作って使い回す。
+そのため `docker compose build` だけでは、古い Ruby のままになる。
+
+1. RubyMine を閉じる。
+2. WSL のターミナルで、リポジトリのフォルダに移動して実行する。
+
+   ```bash
+   # app が使っているイメージの名前（jb-...-uid）を確かめる
+   docker compose ps -a app --format '{{.Image}}'
+
+   # app コンテナだけを消す（DB のデータと gem は残る）
+   docker compose rm -sf app
+
+   # 上で確かめた名前のイメージを消す
+   docker image rm <jb-...-uid>
+   ```
+
+3. RubyMine で `コンテナーで開き直す` を押す。
+4. コンテナの画面のターミナルで `ruby -v` を実行し、新しい版になったことを確かめる。
+
 ## 困ったとき
 
 | 症状 | 対処 |
@@ -145,6 +168,7 @@ Dev Container をやめて以前の方式に戻すときは、`docker compose up
 | 「デバッグ gem を検出しませんでした」 | `インストール` を押す（初回だけ） |
 | デバッグ起動でブラウザが開けない | 実行設定の IP アドレスを `0.0.0.0` にする |
 | ブラウザが読み込み中のまま | 赤い丸の行で止まっている。`F9` で進める |
+| Ruby の版を上げたのに `ruby -v` が古いまま | 「Ruby の版を上げたとき」の手順で、RubyMine 用のイメージを作り直す |
 | `docker compose up -d` を実行してしまった | `docker compose stop` の後、WSL 側の画面で「コンテナーで開き直す」 |
 
 **注意：** `docker compose down -v` は DB のデータまで消えるので、使わない。
