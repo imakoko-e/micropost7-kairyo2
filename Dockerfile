@@ -6,8 +6,8 @@
 # --- 1st stage build ---
 # ビルドステージ: 必要な依存関係のインストールとアセットのプリコンパイル
 ##############################
-#■■ ベースとなるrubyイメージを指定（Ruby 3.3.7を利用）
-FROM ruby:3.3.7 AS builder
+#■■ ベースとなるrubyイメージを指定（Ruby 3.3.14を利用）
+FROM ruby:3.3.14 AS builder
 
 #■■ ビルド時の環境変数
 
@@ -87,7 +87,7 @@ RUN --mount=type=secret,id=rails_master_key \
 # --- 2st stage build ---
 # ランタイムステージ（最終的なイメージのビルドステージ）: 軽量な本番用イメージの作成
 ##############################
-FROM ruby:3.3.7-slim
+FROM ruby:3.3.14-slim
 
 #■■ ビルド時の環境変数
 # 既定は development。本番用はビルド時に --build-arg RAILS_ENV=production で上書きする

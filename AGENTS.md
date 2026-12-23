@@ -2,7 +2,7 @@
 
 ## プロジェクト概要
 
-Ruby 3.3.7 / Rails 7.2 のマイクロポストアプリです。ユーザー登録、メール確認、ログイン、Google OAuth2、140文字以内のマイクロポスト投稿、画像添付、相互フォロー、ActionCable によるリアルタイム更新（メール確認を待っているタブを、確認の完了と同時にログインさせる）を扱います。認証は Devise 4.9、フロントエンドは Hotwire（Turbo / Stimulus）と importmap と Tailwind CSS、テストは RSpec を使います。
+Ruby 3.3.14 / Rails 7.2 のマイクロポストアプリです。ユーザー登録、メール確認、ログイン、Google OAuth2、140文字以内のマイクロポスト投稿、画像添付、相互フォロー、ActionCable によるリアルタイム更新（メール確認を待っているタブを、確認の完了と同時にログインさせる）を扱います。認証は Devise 4.9、フロントエンドは Hotwire（Turbo / Stimulus）と importmap と Tailwind CSS、テストは RSpec を使います。
 
 ## ディレクトリ構成
 

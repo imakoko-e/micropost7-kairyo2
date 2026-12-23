@@ -1,7 +1,7 @@
 # Dockerfile.local
 # 開発用。本番用の Dockerfile とは別のファイル。
 # docker-compose.local.yml から使う。ソースはビルドに含めず、起動時に /app へ読み込む。
-FROM ruby:3.3.7
+FROM ruby:3.3.14
 
 # gem のビルドと、PostgreSQL・SQLite（テスト）・画像の処理に要るもの
 RUN apt-get update -qq && \
