@@ -60,12 +60,16 @@ jobs:
           ruby-version: .ruby-version
 
       - name: 点検の道具を入れる
+        id: install_tools
         run: gem install --no-document brakeman bundler-audit
 
       # 自分で書いたコードの点検（SQL インジェクション・XSS など）
       - name: Brakeman
         run: brakeman --no-pager
 
-      # Gemfile.lock の gem に、報告済みの脆弱性が無いかを点検する
+      # Gemfile.lock の gem に、報告済みの脆弱性が無いかを点検する。
+      # Brakeman は警告が1件でもあると失敗になり、既定では後ろの手順が飛ばされる。
+      # 2つの点検は別々に結果を見たいので、道具が入っていれば Brakeman が失敗しても動かす
       - name: bundler-audit
+        if: ${{ !cancelled() && steps.install_tools.outcome == 'success' }}
         run: bundle-audit check --update
