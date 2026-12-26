@@ -125,6 +125,44 @@ RSpec.describe 'Users::Registrations', type: :request do
     end
   end
 
+  # メールアドレスとパスワードの変更は、ログイン必須
+  # 背景：Devise のコントローラーでは authenticate_user! が既定で働かず、未ログインだと 500 エラーになっていた
+  describe 'アカウントの変更（未ログインのとき）' do
+    it 'メールアドレスの変更画面は、ログイン画面へ移すこと' do
+      get edit_email_path
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it 'メールアドレスの更新は、ログイン画面へ移すこと' do
+      patch account_email_path, params: { user: { email: 'new@example.com', current_password: 'password123' } }
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it 'パスワードの変更画面は、ログイン画面へ移すこと' do
+      get edit_password_path
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it 'パスワードの更新は、ログイン画面へ移すこと' do
+      patch account_password_path, params: { user: { password: 'newpass456', password_confirmation: 'newpass456', current_password: 'password123' } }
+      expect(response).to redirect_to(new_user_session_path)
+    end
+  end
+
+  describe 'アカウントの変更画面（ログイン中）' do
+    before { sign_in create(:user) }
+
+    it 'メールアドレスの変更画面を表示すること' do
+      get edit_email_path
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'パスワードの変更画面を表示すること' do
+      get edit_password_path
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   # PATCH /account/email・/account/password（メールアドレスとパスワードの変更）
   # 背景：成功の後の移り先が、無くしたルート（account_info_path）のままで NameError になっていた
   describe 'PATCH /account/email' do

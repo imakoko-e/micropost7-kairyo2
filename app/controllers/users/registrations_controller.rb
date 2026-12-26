@@ -1,8 +1,11 @@
 # frozen_string_literal: true
 # ユーザー登録（サインアップ・確認待ち）と、アカウントの変更・削除
 class Users::RegistrationsController < Devise::RegistrationsController
-  # サインアップと確認待ちの画面のほかは、ログイン必須
-  before_action :authenticate_user!, except: [:new, :create, :confirm_wait]
+  # メールアドレスとパスワードの変更は、ログイン必須
+  # Devise のコントローラーでは、force: true を付けないと authenticate_user! は何もしない
+  # （edit・update・destroy は、親クラスの authenticate_scope! がログインを確かめる）
+  before_action -> { authenticate_user!(force: true) },
+                only: [:edit_email, :update_email, :edit_password, :update_password]
 
   # URL の :id が自分のときだけ、編集・更新・削除できる
   before_action :correct_user,   only: [:edit, :update, :destroy]
