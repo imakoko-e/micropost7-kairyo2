@@ -7,8 +7,8 @@ gem 'rails', '~> 7.2', '>= 7.2.4'
 
 # 画像処理用のgem
 gem 'image_processing',           '~> 1.14'
-# image_processing が使う。5 系は依存関係でエラーになるため 4 系にとどめる
-gem 'mini_magick',                '>= 4.9.5','< 5'
+# image_processing が使う。Rails 8 の Active Storage は 5.1 以上でないと起動しない
+gem 'mini_magick',                '~> 5.1'
 
 # Active Storageバリデーション用のgem
 gem 'active_storage_validations', '~> 2.0', '>= 2.0.2'
@@ -51,7 +51,7 @@ gem 'redis-session-store', '~> 0.11.6'
 gem 'rails-i18n',       '~> 7.0', '>= 7.0.10'
 
 # ログイン等の認証機能をdeviseで実装する
-gem 'devise',       '~> 4.9', '>= 4.9.4'
+gem 'devise',       '~> 5.0', '>= 5.0.4'
 # deviseエラーメッセージの日本語化
 gem 'devise-i18n', '~> 1.13'
 gem 'devise-i18n-views',  '~> 0.3.7'
