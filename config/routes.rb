@@ -35,7 +35,8 @@ Rails.application.routes.draw do
   # 公開プロフィールなど（他人の閲覧）
   resources :users, only: [:index, :show] do
     member do
-      get :following, :followers
+      get :following
+      get :followers
     end
   end
 
