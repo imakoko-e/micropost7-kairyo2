@@ -42,6 +42,15 @@ RSpec.describe 'Google ログイン', type: :request do
         expect(controller.current_user).to eq user
       end
 
+      it 'Google の名前を取り込むこと' do
+        get user_google_oauth2_omniauth_callback_path
+
+        user = User.find_by(email: email)
+        expect(user.last_name).to eq '山田'
+        expect(user.first_name).to eq '花子'
+        expect(user.name).to eq '山田 花子'
+      end
+
       it 'メールを確認済みにし、確認のメールを送らないこと' do
         get user_google_oauth2_omniauth_callback_path
 
@@ -62,6 +71,16 @@ RSpec.describe 'Google ログイン', type: :request do
         get user_google_oauth2_omniauth_callback_path
         expect(user.reload.valid_password?('password123')).to eq true
       end
+
+      it 'アプリで変えた名前を、Google の名前で上書きしないこと' do
+        user.update!(last_name: '鈴木', first_name: '一郎')
+        get user_google_oauth2_omniauth_callback_path
+
+        user.reload
+        expect(user.last_name).to eq '鈴木'
+        expect(user.first_name).to eq '一郎'
+        expect(user.name).to eq '鈴木 一郎'
+      end
     end
 
     # 他人が先に登録しておいたアカウントを、本人が Google ログインで有効にしてしまう場合に備える
@@ -79,6 +98,12 @@ RSpec.describe 'Google ログイン', type: :request do
       it '登録時のパスワードを使えなくすること' do
         get user_google_oauth2_omniauth_callback_path
         expect(user.reload.valid_password?('password123')).to eq false
+      end
+
+      it '登録時の名前を、Google の名前に置き換えること' do
+        user.update!(last_name: '鈴木', first_name: '一郎')
+        get user_google_oauth2_omniauth_callback_path
+        expect(user.reload.name).to eq '山田 花子'
       end
     end
 

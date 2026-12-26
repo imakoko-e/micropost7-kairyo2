@@ -74,12 +74,13 @@ class User < ApplicationRecord
       # Google で確認済みなので、Devise のメール確認を省く。
       # 保存の前に呼ぶ（後だと、確認のメールが送られてしまう）
       user.skip_confirmation!
+      # 名前は初回だけ取り込む（毎回だと、アプリで変えた名前が Google の名前に戻ってしまう）
+      user.name = auth.info.name              # フルネーム
+      user.first_name = auth.info.first_name  # 下の名前
+      user.last_name = auth.info.last_name    # 苗字
     end
     user.provider = auth.provider
     user.uid = auth.uid
-    user.name = auth.info.name              # フルネーム
-    user.first_name = auth.info.first_name  # 下の名前
-    user.last_name = auth.info.last_name    # 苗字
     user.save!
     user
   end
