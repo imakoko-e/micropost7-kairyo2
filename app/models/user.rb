@@ -76,8 +76,9 @@ class User < ApplicationRecord
       user.skip_confirmation!
       # 名前は初回だけ取り込む（毎回だと、アプリで変えた名前が Google の名前に戻ってしまう）
       user.name = auth.info.name              # フルネーム
-      user.first_name = auth.info.first_name  # 下の名前
-      user.last_name = auth.info.last_name    # 苗字
+      # 姓か名が無い Google アカウントでは nil になる。DB は nil を保存できないので、空文字にする
+      user.first_name = auth.info.first_name.to_s  # 下の名前
+      user.last_name = auth.info.last_name.to_s    # 苗字
     end
     user.provider = auth.provider
     user.uid = auth.uid

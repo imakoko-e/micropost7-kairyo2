@@ -59,6 +59,24 @@ RSpec.describe 'Google ログイン', type: :request do
       end
     end
 
+    # Google アカウントは姓を登録しなくても作れる。そのとき last_name は送られてこない
+    context '姓が登録されていない Google アカウントで、初めてログインした場合' do
+      before do
+        google_auth.info.name = '花子'
+        google_auth.info.delete(:last_name)
+      end
+
+      it '姓を空にしてユーザーを作り、ログインさせること' do
+        expect { get user_google_oauth2_omniauth_callback_path }.to change(User, :count).by(1)
+
+        user = User.find_by(email: email)
+        expect(user.name).to eq '花子'
+        expect(user.first_name).to eq '花子'
+        expect(user.last_name).to eq ''
+        expect(controller.current_user).to eq user
+      end
+    end
+
     context '同じメールアドレスの確認済みユーザーがいる場合' do
       let!(:user) { create(:user, email: email, password: 'password123', password_confirmation: 'password123') }
 
