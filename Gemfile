@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby "3.3.14"
 
-gem 'rails', '~> 7.2', '>= 7.2.2.1'
+gem 'rails', '~> 7.2', '>= 7.2.4'
 
 # 画像処理用のgem
 gem 'image_processing',           '~> 1.14'
