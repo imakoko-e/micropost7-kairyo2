@@ -19,7 +19,7 @@ Railsチュートリアルのサンプルアプリ（マイクロポスト）を
 
 ## 技術スタック
 
-Ruby 3.3.14 ／ Rails 7.2 ／ PostgreSQL 17（テストは SQLite3）／ Devise 4.9 ／ Hotwire（Turbo・Stimulus）／ Action Cable ／ Tailwind CSS ／ RSpec ／ Docker
+Ruby 3.3.14 ／ Rails 8.1 ／ PostgreSQL 17（テストは SQLite3）／ Devise 5.0 ／ Hotwire（Turbo・Stimulus）／ Action Cable ／ Tailwind CSS ／ RSpec ／ Docker
 
 ## 節目の表
 
@@ -70,7 +70,7 @@ docker compose exec app bundle exec rspec
 
 ## 注意
 
-- **当時の版のままです。** Rails 7.2 は保守が終わっています。学習用の記録として公開しているもので、そのまま本番に使うことは想定していません。
+- **古い gem が残っています。** Rails は 8.1 に上げましたが、ほかの gem には当時の版のままのものがあります。学習用の記録として公開しているもので、そのまま本番に使うことは想定していません。
 - **履歴は公開していません。** 元のリポジトリには秘密の値やコメントにした古いコードが残っていたため、2026年6月15日の時点のコードから秘密の値を取り除き、コメントを整理してから、1つのコミットにまとめました。整理の途中で見つけた不具合（メールアドレス・パスワードの変更の後のエラーなど）と、使っていないファイルも、このときに直しています。改良の過程は連載に書いています。
 
 ## ライセンス

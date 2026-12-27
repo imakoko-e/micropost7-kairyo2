@@ -7,7 +7,7 @@ Bundler.require(*Rails.groups)
 module Micropost7
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.2
+    config.load_defaults 8.1
 
     # 画像処理にMiniMagickを利用する設定
     config.active_storage.variant_processor = :mini_magick
