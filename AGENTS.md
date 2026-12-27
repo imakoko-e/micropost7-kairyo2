@@ -17,7 +17,7 @@ Ruby 3.3.14 / Rails 8.1 のマイクロポストアプリです。ユーザー�
 - `Relationship`: `follower_id` / `followed_id` で `users` をつなぎ、フォロー中・フォロワーを表現します。
 - Devise のカスタムコントローラーは `app/controllers/users/` 配下に置きます。確認待ち画面は `/users/confirm_wait?sig=...` で、id は URL に載せず署名付きトークンで渡します。
 - `AuthHandoffsController` はメール確認中のブラウザタブ間ログイン状態の引き継ぎに使います（`POST /auth/handoff`）。
-- セッションは、本番は Redis（`REDIS_URL` が必須）、開発は Cookie です。関連設定は `config/initializers/session_store.rb` と `config/initializers/redis.rb` です。
+- セッションは、本番は Redis（`REDIS_URL` が必須）、開発は Cookie です。関連設定は `config/initializers/session_store.rb` です。
 - 開発環境・本番は PostgreSQL 17、テスト環境は SQLite3 です。
 - 開発環境のメール確認は LetterOpenerWeb を `/letter_opener` で使います。
 
