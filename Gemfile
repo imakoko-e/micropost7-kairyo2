@@ -57,7 +57,7 @@ gem 'devise-i18n', '~> 1.13'
 gem 'devise-i18n-views',  '~> 0.3.7'
 # devise OmniAuthによるGoogleログインGemの導入
 gem 'omniauth-google-oauth2',         '~> 1.2', '>= 1.2.1'
-gem 'omniauth-rails_csrf_protection', '~> 1.0', '>= 1.0.2'    # セキュリティ対策用
+gem 'omniauth-rails_csrf_protection', '~> 2.0', '>= 2.0.1'    # セキュリティ対策用
 # devise.rb の config.responder（Hotwire/Turbo 向けのステータス）の設定のために入れた
 gem 'responders', '~> 3.1', '>= 3.1.1'
 

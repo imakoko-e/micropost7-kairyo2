@@ -13,7 +13,7 @@ class MicropostsController < ApplicationController
       # Home の画面はフィード（@feed_items）を表示するので、失敗したときも渡す
       @feed_items = current_user.feed.paginate(page: params[:page])
 
-      render 'static_pages/home', status: :unprocessable_entity
+      render 'static_pages/home', status: :unprocessable_content
     end
   end
 

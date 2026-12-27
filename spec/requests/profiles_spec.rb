@@ -56,7 +56,7 @@ RSpec.describe 'Profiles', type: :request do
 
         it '編集画面が再表示されること（422 Unprocessable Entity）' do
           post confirm_profile_path, params: invalid_params
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
 
         it 'セッションに入力値が保存されないこと' do
@@ -131,7 +131,7 @@ RSpec.describe 'Profiles', type: :request do
         patch profile_path, params: {
           user: { last_name: 'あ' * 30, first_name: 'い' * 30 }
         }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

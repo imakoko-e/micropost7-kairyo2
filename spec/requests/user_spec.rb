@@ -129,7 +129,7 @@ RSpec.describe 'Users', type: :request do
         patch profile_path, params: {
           user: { last_name: 'あ' * 30, first_name: 'い' * 30 }
         }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -151,7 +151,7 @@ RSpec.describe 'Users', type: :request do
 
       it 'フォロー中ユーザー一覧ページが表示されること' do
         get following_user_path(user)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -173,7 +173,7 @@ RSpec.describe 'Users', type: :request do
 
       it 'フォロワー一覧ページが表示されること' do
         get followers_user_path(user)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

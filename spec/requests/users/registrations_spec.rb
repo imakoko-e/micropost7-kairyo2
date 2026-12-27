@@ -181,7 +181,7 @@ RSpec.describe 'Users::Registrations', type: :request do
 
     it '現在のパスワードが違うときは、変更せずにフォームを表示し直すこと' do
       patch account_email_path, params: { user: { email: "new-#{user.email}", current_password: "wrong" } }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(user.reload.unconfirmed_email).to be_nil
     end
   end
@@ -202,7 +202,7 @@ RSpec.describe 'Users::Registrations', type: :request do
 
     it '現在のパスワードが違うときは、変更せずにフォームを表示し直すこと' do
       patch account_password_path, params: { user: { password: "newpass456", password_confirmation: "newpass456", current_password: "wrong" } }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(user.reload.valid_password?("password123")).to eq(true)
     end
   end

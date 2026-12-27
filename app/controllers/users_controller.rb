@@ -17,13 +17,13 @@ class UsersController < ApplicationController
     @title = "フォロー ユーザー 一覧"
     @user  = User.find(params[:id])
     @users = @user.following.paginate(page: params[:page])
-    render 'show_follow', status: :unprocessable_entity  # Turbo 用に status を指定
+    render 'show_follow', status: :unprocessable_content  # Turbo 用に status を指定
   end
 
   def followers
     @title = "フォロワー 一覧"
     @user  = User.find(params[:id])
     @users = @user.followers.paginate(page: params[:page])
-    render 'show_follow', status: :unprocessable_entity  # Turbo 用に status を指定
+    render 'show_follow', status: :unprocessable_content  # Turbo 用に status を指定
   end
 end

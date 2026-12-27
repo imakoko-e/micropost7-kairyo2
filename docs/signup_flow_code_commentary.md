@@ -511,7 +511,7 @@ class Users::ConfirmationsController < Devise::ConfirmationsController
     end
 
     flash[:page] = { title: "通知", message: "リンク無効または期限切れです。", type: "alert" }
-    respond_with_navigational(resource.errors, status: :unprocessable_entity) do
+    respond_with_navigational(resource.errors, status: :unprocessable_content) do
       redirect_to page_mail_check_path
     end
   end

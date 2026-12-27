@@ -429,7 +429,7 @@ Devise.setup do |config|
   # Hotwire/Turbo で Devise を使用する場合、エラー応答と一部のリダイレクトの http ステータスは次と一致する必要があります。
   # Devise の既存アプリのデフォルトはそれぞれ「200 OK」と「302 Found」ですが、新しいアプリは Hotwire/Turbo の動作に一致するこれらの新しいデフォルトで生成されます。
   # 注: これらは、Devise の将来のバージョンで新しいデフォルトになる可能性があります。
-  config.responder.error_status = :unprocessable_entity       # エラー時に422返却
+  config.responder.error_status = :unprocessable_content       # エラー時に422返却
   config.responder.redirect_status = :see_other               # リダイレクトに303返却
 
   # ==> Configuration for :registerable

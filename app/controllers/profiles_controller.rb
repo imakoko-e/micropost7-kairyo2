@@ -26,7 +26,7 @@ class ProfilesController < ApplicationController
       render :confirm
     else
       flash.now[:danger] = "入力内容をご確認ください。"
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -38,7 +38,7 @@ class ProfilesController < ApplicationController
       redirect_to root_path
     else
       flash.now[:danger] = "更新に失敗しました。入力内容をご確認ください。"
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

@@ -83,7 +83,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       redirect_to profile_path
     else
       flash.now[:danger] = "更新に失敗しました。入力内容をご確認ください。"
-      render :edit_email, status: :unprocessable_entity
+      render :edit_email, status: :unprocessable_content
     end
   end
 
@@ -102,7 +102,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       redirect_to profile_path
     else
       flash.now[:danger] = "更新に失敗しました。入力内容をご確認ください。"
-      render :edit_password, status: :unprocessable_entity
+      render :edit_password, status: :unprocessable_content
     end
   end
 

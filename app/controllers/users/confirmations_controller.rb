@@ -62,7 +62,7 @@ class Users::ConfirmationsController < Devise::ConfirmationsController
 
     # トークンが不正・期限切れ（該当ユーザーが見つからない）の場合のみ、本当のエラーとして通知画面へ
     flash[:page] = { title: "通知", message: "リンク無効または期限切れです。", type: "alert" }
-    respond_with_navigational(resource.errors, status: :unprocessable_entity) do
+    respond_with_navigational(resource.errors, status: :unprocessable_content) do
       redirect_to page_mail_check_path
     end
   end
