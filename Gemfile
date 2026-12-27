@@ -3,7 +3,8 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby "3.3.14"
 
-gem 'rails', '~> 7.2', '>= 7.2.4'
+# 8.1 へは別の作業で上げるため、8.0 系の中だけで更新する
+gem 'rails', '~> 8.0.5', '>= 8.0.5.2'
 
 # 画像処理用のgem
 gem 'image_processing',           '~> 1.14'
@@ -47,8 +48,8 @@ gem "redis", "~> 4.0"           # Action Cable（本番）で使う
 gem 'redis-session-store', '~> 0.11.6'
 
 # Railsアプリを国際化、またはローカライズするための共通ロケール
-# データと翻訳のセット（8 系は依存関係でエラーになるため 7 系）
-gem 'rails-i18n',       '~> 7.0', '>= 7.0.10'
+# データと翻訳のセット（Rails 8 には 8 系が要る）
+gem 'rails-i18n',       '~> 8.0'
 
 # ログイン等の認証機能をdeviseで実装する
 gem 'devise',       '~> 5.0', '>= 5.0.4'
