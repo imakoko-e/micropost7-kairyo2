@@ -3,8 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby "3.3.14"
 
-# 8.1 へは別の作業で上げるため、8.0 系の中だけで更新する
-gem 'rails', '~> 8.0.5', '>= 8.0.5.2'
+gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 
 # 画像処理用のgem
 gem 'image_processing',           '~> 1.14'

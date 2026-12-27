@@ -11,10 +11,10 @@
 ## 技術スタック
 
 - 言語: Ruby 3.3.14
-- フレームワーク: Rails 7.2
+- フレームワーク: Rails 8.1
 - DB: PostgreSQL 17（但し、テスト環境は SQLite3）
 - テストフレームワーク: RSpec
-- 認証: Devise 4.9（Google OAuth2 含む）
+- 認証: Devise 5.0（Google OAuth2 含む）
 - フロントエンド: Hotwire（Turbo + Stimulus）、ActionCable、importmap
 - CSS: Tailwind CSS
 - IDE: RubyMine

@@ -49,8 +49,8 @@ jobs:
   security:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # Rails 7.2 と古い gem には、Rails 8 への移行で直す脆弱性が多く残っている。
-    # 移行が終わるまでは、結果を見るだけにして CI を失敗扱いにしない（移行後にこの行を消す）
+    # Rails は 8.1 に上げたが、ほかの古い gem に脆弱性の報告が残っている。
+    # それらを更新し終わるまでは、結果を見るだけにして CI を失敗扱いにしない（更新後にこの行を消す）
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
