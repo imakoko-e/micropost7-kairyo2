@@ -87,7 +87,7 @@ Devise のルーティングは `app/controllers/users/` 配下のカスタム�
 
 ### 主要設定
 
-- **セッション**：本番は Redis（`REDIS_URL` が必須）、開発は Cookie（`config/initializers/session_store.rb`、`config/initializers/redis.rb`）
+- **セッション**：本番は Redis（`REDIS_URL` が必須）、開発は Cookie（`config/initializers/session_store.rb`）
 - **一時ストア**：`app/services/waiter_registry.rb`・`used_jti_store.rb` は `REDIS_URL` があれば Redis、無ければ `Rails.cache`（NullStore なら MemoryStore）を使う
 - **データベース**：開発・本番は PostgreSQL（接続先は `DATABASE_HOST` などの環境変数）、テスト環境は SQLite3
 - **Puma**：本番は Unix ソケット `tmp/sockets/puma.sock` にバインド（Docker ボリューム経由で Nginx と共有）
